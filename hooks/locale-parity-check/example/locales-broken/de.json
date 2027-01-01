@@ -1,0 +1,4 @@
+{
+  "common": { "save": "Speichern", "cancel": "Abbrechen" },
+  "profile": { "title": "Profil", "saveError": "Das Profil konnte nicht gespeichert werden" }
+}

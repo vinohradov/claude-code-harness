@@ -1,0 +1,4 @@
+{
+  "common": { "save": "Save", "cancel": "Cancel" },
+  "profile": { "title": "Profile", "saveError": "Could not save the profile" }
+}
