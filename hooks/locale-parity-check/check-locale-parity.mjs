@@ -6,10 +6,12 @@ import { readdirSync, readFileSync } from "node:fs";
 import { basename, extname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 
-/** Flattens {a: {b: "x"}} into ["a.b"]. Arrays count as leaf values. */
+/** Flattens {a: {b: "x"}} into ["a.b"]. Arrays and empty objects count as leaf values. */
 export function flattenKeys(value, prefix = "") {
-  if (value === null || typeof value !== "object" || Array.isArray(value)) return [prefix];
-  return Object.entries(value).flatMap(([key, child]) =>
+  if (value === null || typeof value !== "object" || Array.isArray(value)) return prefix ? [prefix] : [];
+  const entries = Object.entries(value);
+  if (entries.length === 0) return prefix ? [prefix] : [];
+  return entries.flatMap(([key, child]) =>
     flattenKeys(child, prefix ? `${prefix}.${key}` : key),
   );
 }

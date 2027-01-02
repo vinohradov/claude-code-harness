@@ -2,5 +2,11 @@
 # Git pre-push hook: refuse the push when a locale lacks a key of the base locale.
 # Install: cp hooks/locale-parity-check/pre-push .git/hooks/pre-push && chmod +x .git/hooks/pre-push
 # (or point Husky / lefthook at the same command).
+REPO_ROOT="$(git rev-parse --show-toplevel)"
 LOCALES_DIR="${LOCALES_DIR:-src/locales}"
-exec node "$(git rev-parse --show-toplevel)/hooks/locale-parity-check/check-locale-parity.mjs" "$LOCALES_DIR" en
+BASE_LOCALE="${BASE_LOCALE:-en}"
+case "$LOCALES_DIR" in
+  /*) TARGET_DIR="$LOCALES_DIR" ;;
+  *) TARGET_DIR="$REPO_ROOT/$LOCALES_DIR" ;;
+esac
+exec node "$REPO_ROOT/hooks/locale-parity-check/check-locale-parity.mjs" "$TARGET_DIR" "$BASE_LOCALE"

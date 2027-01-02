@@ -29,3 +29,8 @@ test("a key that exists only in a translation is reported as extra", () => {
   const reports = compareLocales({ en: { a: "A" }, de: { a: "A", old: "X" } }, "en");
   assert.deepEqual(reports, [{ locale: "de", missing: [], extra: ["old"] }]);
 });
+
+test("empty nested objects are preserved as keys instead of silently vanishing", () => {
+  const reports = compareLocales({ en: { section: {} }, de: {} }, "en");
+  assert.deepEqual(reports, [{ locale: "de", missing: ["section"], extra: [] }]);
+});
